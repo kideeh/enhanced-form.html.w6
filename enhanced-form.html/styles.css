@@ -1,0 +1,220 @@
+/* ========== Global Reset & Body ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  color: #333;
+  line-height: 1.6;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* header, main, footer */
+  min-height: 100vh;
+}
+
+/* ========== Header ========== */
+header {
+  text-align: center;
+  background-color: maroon;
+  color: white;
+  padding: 20px 10px;
+}
+
+header .school-logo {
+  max-width: 120px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+}
+
+header h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  margin-bottom: 8px;
+}
+
+header nav {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: #ffd9d9;
+  text-decoration: underline;
+}
+
+/* ========== Main Layout (Grid) ========== */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* content + sidebar */
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section {
+  padding: 20px;
+  margin-bottom: 30px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+section h2 {
+  margin-bottom: 10px;
+  color: maroon;
+}
+
+/* ========== Table Styling ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #444;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background-color: #ffeaea;
+  cursor: pointer;
+}
+
+/* Highlighted row (via JS) */
+.highlighted {
+  background-color: #ffd9d9 !important;
+  font-weight: bold;
+}
+
+/* ========== Form Styling ========== */
+fieldset {
+  margin-bottom: 1em;
+  padding: 1em;
+  border: 1px solid maroon;
+  border-radius: 5px;
+}
+
+legend {
+  font-weight: bold;
+  color: maroon;
+}
+
+label {
+  display: block;
+  margin-top: 0.5em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background-color: maroon;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #990000;
+}
+
+/* ========== Footer ========== */
+footer {
+  text-align: center;
+  background-color: #f9f9f9;
+  padding: 15px;
+  font-size: 0.9em;
+  border-top: 1px solid #ddd;
+}
+
+/* ========== Responsive Breakpoints ========== */
+
+/* Tablet view */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr; /* stack columns */
+  }
+
+  main > section {
+    grid-column: 1;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 600px) {
+  header .school-logo {
+    max-width: 80px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header nav {
+    flex-direction: column;
+  }
+
+  table, th, td {
+    font-size: 0.85rem;
+  }
+}
+
+/* Extra Large screens */
+@media (min-width: 1200px) {
+  main {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  /* Place audio + form side by side */
+  #register,
+  section:nth-of-type(3) {
+    grid-column: auto;
+  }
+}

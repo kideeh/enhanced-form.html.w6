@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Annual Cultural Day - PLP Academy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header with School Image -->
+  <header>
+    <div class="header-top">
+      <img src="school.jfif" alt="PLP Academy school building" class="school-logo">
+      <div class="header-text">
+        <h1>PLP ACADEMY</h1>
+        <h2>Annual Cultural Day</h2>
+        <p><strong>Date:</strong> 12th October 2025</p>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Program Activities -->
+    <section aria-labelledby="activities-heading">
+      <h2 id="activities-heading">Program Activities</h2>
+      <ul>
+        <li>Opening Ceremony</li>
+        <li>Traditional Dance Performances</li>
+        <li>Drama Skits by Students</li>
+        <li>Poetry Recital</li>
+        <li>Guest Speech</li>
+        <li>Closing Remarks</li>
+      </ul>
+    </section>
+
+    <!-- Schedule Table -->
+    <section id="schedule" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Event Schedule</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Activity</th>
+            <th scope="col">Staff in Charge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00 AM</td>
+            <td>Opening Ceremony</td>
+            <td>Mr. Mwangi</td>
+          </tr>
+          <tr>
+            <td>09:30 AM</td>
+            <td>Traditional Dance</td>
+            <td>Ms. Achieng</td>
+          </tr>
+          <tr>
+            <td>10:30 AM</td>
+            <td>Drama Skits</td>
+            <td>Mr. Otieno</td>
+          </tr>
+          <tr>
+            <td>11:15 AM</td>
+            <td>Poetry Recital</td>
+            <td>Mrs. Wambui</td>
+          </tr>
+          <tr>
+            <td>12:00 PM</td>
+            <td>Guest Speech</td>
+            <td>Principal</td>
+          </tr>
+          <tr>
+            <td>01:00 PM</td>
+            <td>Closing Remarks</td>
+            <td>Event Committee</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Embedded Audio -->
+    <section aria-labelledby="theme-song-heading">
+      <h2 id="theme-song-heading">Theme Song</h2>
+      <audio controls>
+        <source src="brain-erosion-343851.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+
+    <!-- Guest Registration Form -->
+    <section id="register" aria-labelledby="register-heading">
+      <h2 id="register-heading">Guest Registration Form</h2>
+      <form id="registrationForm" onsubmit="event.preventDefault(); alert('Thank you for registering!'); this.reset();">
+        
+        <fieldset>
+          <legend>Personal Information</legend>
+
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required maxlength="100">
+
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+          <label for="phone">Phone Number:</label>
+          <input type="tel" id="phone" name="phone" placeholder="07XXXXXXXX" pattern="[0-9]{10}" required>
+          
+          <label for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Attendance Information</legend>
+
+          <label for="role">Guest Type:</label>
+          <select id="role" name="role" required>
+            <option value="">--Select Type--</option>
+            <option value="parent">Parent</option>
+            <option value="community">Community Member</option>
+            <option value="donor">Donor</option>
+            <option value="government">Government Representative</option>
+          </select>
+
+          <p>Will you attend?</p>
+          <label><input type="radio" id="yes" name="attend" value="yes" required> Yes</label>
+          <label><input type="radio" id="no" name="attend" value="no"> No</label>
+
+          <label for="message">Comments (Optional):</label>
+          <textarea id="message" name="message" placeholder="Any comments..." maxlength="500" rows="4"></textarea>
+        </fieldset>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <!-- Ticket Estimator -->
+    <section aria-labelledby="ticket-estimator-heading">
+      <h2 id="ticket-estimator-heading">Ticket Cost Estimator</h2>
+      <label for="tickets">Number of Tickets:</label>
+      <input type="number" id="tickets" min="1" max="10" value="1">
+      <button id="calcBtn">Calculate Total</button>
+      <p id="totalCost">Total: KES 0</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>&copy; 2025 PLP Academy. All rights reserved.</p>
+  </footer>
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>
